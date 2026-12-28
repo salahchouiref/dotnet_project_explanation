@@ -1,5 +1,7 @@
 # FraudGraph explained
 
+Online: https://salahchouiref.github.io/dotnet_project_explanation/
+
 A website to revise the FraudGraph project (.NET 11, Neo4j, PostgreSQL, ML.NET): each step, each file and each choice, with the real code.
 
 - **Lessons**: the code of the project with numbered explanations, small interactive figures, and questions at the end.
@@ -26,6 +28,7 @@ This folder must be inside the FraudGraph project.
 2. `npm run check` lists what is outdated: an explanation that no longer matches the code, or a new file without explanation.
 3. Correct the lessons, and add a lesson for the new session.
 4. `npm start`, look at the result, commit and push.
+5. `npm run deploy` updates the online site (branch `gh-pages`).
 
 The build runs the check, so the site cannot show an outdated explanation of a line that has disappeared.
 
