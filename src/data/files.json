@@ -1,0 +1,354 @@
+[
+ {
+  "path": "backend/Core/Core.csproj",
+  "lines": 14
+ },
+ {
+  "path": "backend/Core/Entities/Alert.cs",
+  "lines": 30
+ },
+ {
+  "path": "backend/Core/Entities/CaseNote.cs",
+  "lines": 14
+ },
+ {
+  "path": "backend/Core/Entities/Decision.cs",
+  "lines": 21
+ },
+ {
+  "path": "backend/Core/Entities/EntityBase.cs",
+  "lines": 8
+ },
+ {
+  "path": "backend/Core/Entities/FraudCase.cs",
+  "lines": 32
+ },
+ {
+  "path": "backend/Core/Entities/ModelVersion.cs",
+  "lines": 39
+ },
+ {
+  "path": "backend/Core/Interfaces/IAccountGraphRepository.cs",
+  "lines": 19
+ },
+ {
+  "path": "backend/Core/Interfaces/IFeatureRepository.cs",
+  "lines": 13
+ },
+ {
+  "path": "backend/Core/Interfaces/IGenericRepository.cs",
+  "lines": 20
+ },
+ {
+  "path": "backend/Core/Interfaces/IGraphAnalyticsService.cs",
+  "lines": 10
+ },
+ {
+  "path": "backend/Core/Interfaces/IInvestigationRepository.cs",
+  "lines": 22
+ },
+ {
+  "path": "backend/Core/Interfaces/ILiveSimulator.cs",
+  "lines": 16
+ },
+ {
+  "path": "backend/Core/Interfaces/IModelService.cs",
+  "lines": 29
+ },
+ {
+  "path": "backend/Core/Interfaces/ISeedService.cs",
+  "lines": 10
+ },
+ {
+  "path": "backend/Core/Interfaces/ITransactionGraphRepository.cs",
+  "lines": 43
+ },
+ {
+  "path": "backend/Core/Interfaces/ITransactionProcessor.cs",
+  "lines": 13
+ },
+ {
+  "path": "backend/Core/Interfaces/IUnitOfWork.cs",
+  "lines": 21
+ },
+ {
+  "path": "backend/Core/Models/AccountSearchResult.cs",
+  "lines": 12
+ },
+ {
+  "path": "backend/Core/Models/AccountView.cs",
+  "lines": 30
+ },
+ {
+  "path": "backend/Core/Models/AnalyticsReport.cs",
+  "lines": 12
+ },
+ {
+  "path": "backend/Core/Models/Community.cs",
+  "lines": 14
+ },
+ {
+  "path": "backend/Core/Models/DashboardStats.cs",
+  "lines": 14
+ },
+ {
+  "path": "backend/Core/Models/FraudRing.cs",
+  "lines": 14
+ },
+ {
+  "path": "backend/Core/Models/GraphCounts.cs",
+  "lines": 18
+ },
+ {
+  "path": "backend/Core/Models/GraphView.cs",
+  "lines": 36
+ },
+ {
+  "path": "backend/Core/Models/IngestTransactionRequest.cs",
+  "lines": 45
+ },
+ {
+  "path": "backend/Core/Models/InvestigationRequests.cs",
+  "lines": 58
+ },
+ {
+  "path": "backend/Core/Models/LiveStatus.cs",
+  "lines": 16
+ },
+ {
+  "path": "backend/Core/Models/ScoreReport.cs",
+  "lines": 12
+ },
+ {
+  "path": "backend/Core/Models/SeedReport.cs",
+  "lines": 16
+ },
+ {
+  "path": "backend/Core/Models/TransactionFeatures.cs",
+  "lines": 63
+ },
+ {
+  "path": "backend/Core/Models/TransactionScore.cs",
+  "lines": 12
+ },
+ {
+  "path": "backend/Core/Models/TransactionView.cs",
+  "lines": 30
+ },
+ {
+  "path": "backend/Core/Settings/Neo4jOptions.cs",
+  "lines": 14
+ },
+ {
+  "path": "backend/Core/Simulation/FraudGenerator.cs",
+  "lines": 166
+ },
+ {
+  "path": "backend/Core/Simulation/GeneratedDataset.cs",
+  "lines": 15
+ },
+ {
+  "path": "backend/Core/Simulation/GeneratorOptions.cs",
+  "lines": 38
+ },
+ {
+  "path": "backend/Core/Simulation/HonestBank.cs",
+  "lines": 178
+ },
+ {
+  "path": "backend/Core/Simulation/LiveScenario.cs",
+  "lines": 107
+ },
+ {
+  "path": "backend/Core/Simulation/SimAccount.cs",
+  "lines": 24
+ },
+ {
+  "path": "backend/Core/Simulation/SimulationTools.cs",
+  "lines": 146
+ },
+ {
+  "path": "backend/Core/Simulation/SyntheticDataGenerator.cs",
+  "lines": 46
+ },
+ {
+  "path": "backend/FraudGraph.slnx",
+  "lines": 6
+ },
+ {
+  "path": "backend/Infrastructure/Data/FraudDbContext.cs",
+  "lines": 33
+ },
+ {
+  "path": "backend/Infrastructure/Data/GenericRepository.cs",
+  "lines": 45
+ },
+ {
+  "path": "backend/Infrastructure/Data/Migrations/20261226161013_InitialCreate.cs",
+  "lines": 140
+ },
+ {
+  "path": "backend/Infrastructure/Data/Migrations/20261226161546_AddModels.cs",
+  "lines": 47
+ },
+ {
+  "path": "backend/Infrastructure/Data/UnitOfWork.cs",
+  "lines": 34
+ },
+ {
+  "path": "backend/Infrastructure/Graph/AccountGraphRepository.cs",
+  "lines": 109
+ },
+ {
+  "path": "backend/Infrastructure/Graph/FeatureRepository.cs",
+  "lines": 124
+ },
+ {
+  "path": "backend/Infrastructure/Graph/GraphAnalyticsService.cs",
+  "lines": 106
+ },
+ {
+  "path": "backend/Infrastructure/Graph/GraphSchema.cs",
+  "lines": 30
+ },
+ {
+  "path": "backend/Infrastructure/Graph/InvestigationRepository.cs",
+  "lines": 156
+ },
+ {
+  "path": "backend/Infrastructure/Graph/Neo4jConnection.cs",
+  "lines": 61
+ },
+ {
+  "path": "backend/Infrastructure/Graph/TransactionGraphRepository.cs",
+  "lines": 226
+ },
+ {
+  "path": "backend/Infrastructure/Graph/TransactionViewQuery.cs",
+  "lines": 44
+ },
+ {
+  "path": "backend/Infrastructure/Infrastructure.csproj",
+  "lines": 31
+ },
+ {
+  "path": "backend/Infrastructure/Live/LiveSimulator.cs",
+  "lines": 99
+ },
+ {
+  "path": "backend/Infrastructure/Live/TransactionProcessor.cs",
+  "lines": 49
+ },
+ {
+  "path": "backend/Infrastructure/Ml/ModelRow.cs",
+  "lines": 44
+ },
+ {
+  "path": "backend/Infrastructure/Ml/ModelService.cs",
+  "lines": 138
+ },
+ {
+  "path": "backend/Infrastructure/Ml/ModelTrainer.cs",
+  "lines": 108
+ },
+ {
+  "path": "backend/Infrastructure/Ml/RetrainWorker.cs",
+  "lines": 68
+ },
+ {
+  "path": "backend/Infrastructure/Simulation/SeedService.cs",
+  "lines": 43
+ },
+ {
+  "path": "backend/Tests/InvestigationTests.cs",
+  "lines": 86
+ },
+ {
+  "path": "backend/Tests/LiveScenarioTests.cs",
+  "lines": 37
+ },
+ {
+  "path": "backend/Tests/ModelTrainerTests.cs",
+  "lines": 45
+ },
+ {
+  "path": "backend/Tests/SyntheticDataGeneratorTests.cs",
+  "lines": 77
+ },
+ {
+  "path": "backend/Tests/Tests.csproj",
+  "lines": 27
+ },
+ {
+  "path": "backend/Web/Controllers/AccountsController.cs",
+  "lines": 76
+ },
+ {
+  "path": "backend/Web/Controllers/AlertsController.cs",
+  "lines": 141
+ },
+ {
+  "path": "backend/Web/Controllers/AnalyticsController.cs",
+  "lines": 60
+ },
+ {
+  "path": "backend/Web/Controllers/CasesController.cs",
+  "lines": 142
+ },
+ {
+  "path": "backend/Web/Controllers/HealthController.cs",
+  "lines": 39
+ },
+ {
+  "path": "backend/Web/Controllers/InvestigationController.cs",
+  "lines": 92
+ },
+ {
+  "path": "backend/Web/Controllers/ModelController.cs",
+  "lines": 108
+ },
+ {
+  "path": "backend/Web/Controllers/SimulationController.cs",
+  "lines": 120
+ },
+ {
+  "path": "backend/Web/Controllers/StatsController.cs",
+  "lines": 40
+ },
+ {
+  "path": "backend/Web/Controllers/TransactionsController.cs",
+  "lines": 138
+ },
+ {
+  "path": "backend/Web/Program.cs",
+  "lines": 90
+ },
+ {
+  "path": "backend/Web/Properties/launchSettings.json",
+  "lines": 15
+ },
+ {
+  "path": "backend/Web/ViewModels/BatchIngestViewModel.cs",
+  "lines": 8
+ },
+ {
+  "path": "backend/Web/ViewModels/HealthViewModel.cs",
+  "lines": 16
+ },
+ {
+  "path": "backend/Web/ViewModels/SimulationPreviewViewModel.cs",
+  "lines": 17
+ },
+ {
+  "path": "backend/Web/Web.csproj",
+  "lines": 27
+ },
+ {
+  "path": "backend/Web/appsettings.json",
+  "lines": 18
+ },
+ {
+  "path": "docker-compose.yml",
+  "lines": 37
+ }
+]

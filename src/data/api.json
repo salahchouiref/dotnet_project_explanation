@@ -1,0 +1,1083 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/accounts/search",
+  "group": "Accounts",
+  "summary": "Searches accounts by the start of the id or a part of the name (20 at most).",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "q",
+    "in": "query",
+    "text": "Text to find, at least 2 characters."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The accounts found. Empty when nothing matches.",
+    "type": "List<AccountSearchResult>"
+   },
+   {
+    "code": "400",
+    "text": "The text is missing or too short.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/accounts/top-risk",
+  "group": "Accounts",
+  "summary": "Lists the accounts with a risk above 0, highest risk first.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "limit",
+    "in": "query",
+    "text": "Number of accounts, from 1 to 200.",
+    "default": 20
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The accounts. Empty before the scoring.",
+    "type": "List<AccountSearchResult>"
+   },
+   {
+    "code": "400",
+    "text": "The limit is not a whole number.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/accounts/{id}",
+  "group": "Accounts",
+  "summary": "Returns the details of one account.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Account id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The account.",
+    "type": "AccountView"
+   },
+   {
+    "code": "404",
+    "text": "No account has this id.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/accounts/{id}/transactions",
+  "group": "Accounts",
+  "summary": "Lists the transactions sent or received by an account, newest first.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Account id."
+   },
+   {
+    "name": "limit",
+    "in": "query",
+    "text": "Number of transactions, from 1 to 500.",
+    "default": 100
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The transactions. Empty when the account does not exist.",
+    "type": "List<TransactionView>"
+   },
+   {
+    "code": "400",
+    "text": "The limit is not a whole number.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/alerts",
+  "group": "Alerts",
+  "summary": "Lists the alerts, highest risk first.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "status",
+    "in": "query",
+    "text": "New, InCase or Dismissed. Empty = all the alerts."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The alerts.",
+    "type": "List<Alert>"
+   },
+   {
+    "code": "400",
+    "text": "The status does not exist.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/alerts",
+  "group": "Alerts",
+  "summary": "Creates an alert by hand, when an analyst finds a suspicious transaction.",
+  "remarks": "",
+  "body": "CreateAlertRequest",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "201",
+    "text": "The alert is created.",
+    "type": "Alert"
+   },
+   {
+    "code": "400",
+    "text": "The transaction id is missing.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "404",
+    "text": "No transaction has this id.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "This transaction already has an alert.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/alerts/{id}/dismiss",
+  "group": "Alerts",
+  "summary": "Marks the alert as a false alarm. This also saves a \"legit\" decision for the transaction.",
+  "remarks": "",
+  "body": "AlertActionRequest",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Alert id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The alert is dismissed.",
+    "type": "Alert"
+   },
+   {
+    "code": "400",
+    "text": "The analyst is missing.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "404",
+    "text": "No alert has this id.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "The alert is not new.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/alerts/{id}/case",
+  "group": "Alerts",
+  "summary": "Opens a case on the sender of the transaction. If the sender already has an open case, the alert joins it.",
+  "remarks": "",
+  "body": "AlertActionRequest",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Alert id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The case that contains the alert.",
+    "type": "FraudCase"
+   },
+   {
+    "code": "400",
+    "text": "The analyst is missing.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "404",
+    "text": "No alert has this id.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "The alert is not new.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/analytics/refresh",
+  "group": "Analytics",
+  "summary": "Computes the PageRank, the betweenness and the community of each account.",
+  "remarks": "The results are saved on the accounts: see them with GET /api/accounts/{id}.",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The analysis is done.",
+    "type": "AnalyticsReport"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/analytics/features/{transactionId}",
+  "group": "Analytics",
+  "summary": "Returns the 22 features of one transaction.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "transactionId",
+    "in": "path",
+    "text": "Transaction id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The features.",
+    "type": "TransactionFeatures"
+   },
+   {
+    "code": "404",
+    "text": "No transaction has this id.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/analytics/features/sample",
+  "group": "Analytics",
+  "summary": "Returns the features of the newest transactions. Compare isFraud=true with isFraud=false.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "limit",
+    "in": "query",
+    "text": "Number of transactions, from 1 to 200.",
+    "default": 10
+   },
+   {
+    "name": "isFraud",
+    "in": "query",
+    "text": "true = only fraud, false = only honest, empty = both."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The features, newest transaction first.",
+    "type": "List<TransactionFeatures>"
+   },
+   {
+    "code": "400",
+    "text": "A parameter is not valid.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/cases",
+  "group": "Cases",
+  "summary": "Lists the cases, newest first.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "status",
+    "in": "query",
+    "text": "Open or Closed. Empty = all the cases."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The cases with their alerts, notes and decisions.",
+    "type": "List<FraudCase>"
+   },
+   {
+    "code": "400",
+    "text": "The status does not exist.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/cases/{id}",
+  "group": "Cases",
+  "summary": "Returns one case with its alerts, notes and decisions.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Case id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The case.",
+    "type": "FraudCase"
+   },
+   {
+    "code": "404",
+    "text": "No case has this id.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/cases/{id}/notes",
+  "group": "Cases",
+  "summary": "Adds a note to an open case.",
+  "remarks": "",
+  "body": "AddNoteRequest",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Case id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The case with the new note.",
+    "type": "FraudCase"
+   },
+   {
+    "code": "400",
+    "text": "A field is missing.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "404",
+    "text": "No case has this id.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "The case is closed.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/cases/{id}/decisions",
+  "group": "Cases",
+  "summary": "Saves a decision for a transaction, in PostgreSQL and on the transaction in Neo4j.",
+  "remarks": "The model will learn from these decisions. To correct one, send a new decision.",
+  "body": "DecisionRequest",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Case id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The case with the new decision.",
+    "type": "FraudCase"
+   },
+   {
+    "code": "400",
+    "text": "A field is missing.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "404",
+    "text": "The case or the transaction does not exist.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "The case is closed.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/cases/{id}/close",
+  "group": "Cases",
+  "summary": "Closes a case with a conclusion.",
+  "remarks": "",
+  "body": "CloseCaseRequest",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Case id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The closed case.",
+    "type": "FraudCase"
+   },
+   {
+    "code": "400",
+    "text": "The conclusion is missing.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "404",
+    "text": "No case has this id.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "The case is already closed.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/health",
+  "group": "Health",
+  "summary": "Checks the API and the two databases.",
+  "remarks": "",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The API is running. The neo4j and postgres fields tell if each database is up or down.",
+    "type": "HealthViewModel"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/investigation/accounts/{id}/neighborhood",
+  "group": "Investigation",
+  "summary": "Shows what is linked to an account: money, devices and IP addresses.",
+  "remarks": "With depth 2, it also shows the accounts that use the same devices. At most 200 paths.",
+  "body": "",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Account id."
+   },
+   {
+    "name": "depth",
+    "in": "query",
+    "text": "Number of links to follow, 1 or 2.",
+    "default": 1
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The account and its neighbours.",
+    "type": "GraphView"
+   },
+   {
+    "code": "404",
+    "text": "No account has this id.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/investigation/accounts/{id}/flow",
+  "group": "Investigation",
+  "summary": "Follows the risky money of an account, up to 5 transfers.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Account id."
+   },
+   {
+    "name": "outgoing",
+    "in": "query",
+    "text": "true: where did the money go? false: where did it come from?",
+    "default": true
+   },
+   {
+    "name": "minRisk",
+    "in": "query",
+    "text": "Lowest risk of each transfer, from 0.1 to 1.",
+    "default": 0.5
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The transfers. Empty when no risky money is found.",
+    "type": "GraphView"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/investigation/paths",
+  "group": "Investigation",
+  "summary": "Shows how two accounts are linked, with the shortest paths (6 links at most).",
+  "remarks": "Shops and public Wi-Fi are ignored, because they are linked to almost everybody.",
+  "body": "",
+  "parameters": [
+   {
+    "name": "from",
+    "in": "query",
+    "text": "First account."
+   },
+   {
+    "name": "to",
+    "in": "query",
+    "text": "Second account."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The paths. Empty when the accounts are not linked.",
+    "type": "GraphView"
+   },
+   {
+    "code": "400",
+    "text": "An account is missing, or it is twice the same.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/investigation/rings",
+  "group": "Investigation",
+  "summary": "Finds the groups of 3 to 7 accounts that send risky money in a circle.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "minRisk",
+    "in": "query",
+    "text": "Lowest risk of each transfer, from 0.1 to 1.",
+    "default": 0.5
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The rings, largest amount first (100 at most).",
+    "type": "List<FraudRing>"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/investigation/communities",
+  "group": "Investigation",
+  "summary": "Lists the communities with the largest share of risky accounts.",
+  "remarks": "Run POST /api/analytics/refresh first: it finds the communities.",
+  "body": "",
+  "parameters": [
+   {
+    "name": "minRisk",
+    "in": "query",
+    "text": "An account is risky from this score.",
+    "default": 0.5
+   },
+   {
+    "name": "limit",
+    "in": "query",
+    "text": "Number of communities, from 1 to 100.",
+    "default": 20
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The communities. Empty before the analysis.",
+    "type": "List<Community>"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/model/train",
+  "group": "Model",
+  "summary": "Trains a new model with the history and the decisions of the analysts. It takes about one minute.",
+  "remarks": "The model learns from the oldest transactions and is tested on the newest ones.\r\nIt becomes active if its precision is at least 93 % and it finds about as many frauds as the active model.",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The new model with its results. See isActive.",
+    "type": "ModelVersion"
+   },
+   {
+    "code": "409",
+    "text": "There are not enough known frauds.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/model/compare",
+  "group": "Model",
+  "summary": "Trains two models, with 9 basic features and with all 22, to show what the graph brings.",
+  "remarks": "Nothing is saved, so the ids are 0.",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The model without the graph, then the model with it.",
+    "type": "List<ModelVersion>"
+   },
+   {
+    "code": "409",
+    "text": "There are not enough known frauds.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/model/versions",
+  "group": "Model",
+  "summary": "Lists the trained models, newest first.",
+  "remarks": "",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The models with their results.",
+    "type": "List<ModelVersion>"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/model/score-all",
+  "group": "Model",
+  "summary": "Gives a risk score to all the transactions, with the active model. It takes about one minute.",
+  "remarks": "See the result with GET /api/transactions/high-risk and GET /api/accounts/top-risk.",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The scores are saved in the graph.",
+    "type": "ScoreReport"
+   },
+   {
+    "code": "409",
+    "text": "No model is active.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/model/score/{transactionId}",
+  "group": "Model",
+  "summary": "Gives a risk score to one transaction, with the active model.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "transactionId",
+    "in": "path",
+    "text": "Transaction id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The score, also saved in the graph.",
+    "type": "TransactionScore"
+   },
+   {
+    "code": "404",
+    "text": "No transaction has this id.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "No model is active.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/simulation/preview",
+  "group": "Simulation",
+  "summary": "Generates the dataset in memory and returns its statistics. Nothing is saved.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "seed",
+    "in": "query",
+    "text": "Start number of the random generator. The same seed always gives the same data.",
+    "default": 42
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "Statistics of the generated dataset.",
+    "type": "SimulationPreviewViewModel"
+   },
+   {
+    "code": "400",
+    "text": "The seed is not a whole number.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/simulation/seed",
+  "group": "Simulation",
+  "summary": "Generates the synthetic bank and loads it into Neo4j. The graph must be empty.",
+  "remarks": "",
+  "body": "GeneratorOptions",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The data is loaded.",
+    "type": "SeedReport"
+   },
+   {
+    "code": "400",
+    "text": "The JSON body is not valid.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "The graph already contains transactions. Reset it first.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/simulation/reset",
+  "group": "Simulation",
+  "summary": "WARNING: erases everything in Neo4j.",
+  "remarks": "Deletes ALL accounts and transactions, not only the synthetic ones. It cannot be undone.",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "204",
+    "text": "The graph is now empty.",
+    "type": ""
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/simulation/live",
+  "group": "Simulation",
+  "summary": "Sends live transactions in the background, two per second: honest payments and some attacks.",
+  "remarks": "Follow it with GET /api/simulation/live and GET /api/alerts. A new start replaces the current one.\r\nThe transactions stay in the graph. Their ids start with TX-LIVE.",
+  "body": "",
+  "parameters": [
+   {
+    "name": "count",
+    "in": "query",
+    "text": "Number of transactions, from 1 to 1000.",
+    "default": 100
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The simulator is running.",
+    "type": "LiveStatus"
+   },
+   {
+    "code": "400",
+    "text": "The count is not a whole number.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "The graph is empty.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/simulation/live",
+  "group": "Simulation",
+  "summary": "Returns the number of transactions sent, and the frauds that the model found.",
+  "remarks": "",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "State of the simulator.",
+    "type": "LiveStatus"
+   }
+  ]
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/simulation/live",
+  "group": "Simulation",
+  "summary": "Stops the simulator. The transactions already sent are kept.",
+  "remarks": "",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The simulator is stopped.",
+    "type": "LiveStatus"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/stats",
+  "group": "Stats",
+  "summary": "Counts the graph, the new alerts, the open cases and the decisions.",
+  "remarks": "",
+  "body": "",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The numbers.",
+    "type": "DashboardStats"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/transactions",
+  "group": "Transactions",
+  "summary": "Adds a live transaction, scores it at once, and creates an alert if it is suspicious.",
+  "remarks": "Its accounts, device and IP are created if they do not exist.\r\nThe riskScore of the answer is empty when no model is active. See the alerts with GET /api/alerts.",
+  "body": "IngestTransactionRequest",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "201",
+    "text": "The transaction is saved.",
+    "type": "TransactionView"
+   },
+   {
+    "code": "400",
+    "text": "A field is not valid, or the sender is also the receiver.",
+    "type": "ProblemDetails"
+   },
+   {
+    "code": "409",
+    "text": "A transaction with this id already exists.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/transactions/batch",
+  "group": "Transactions",
+  "summary": "Imports 1 to 5000 past transactions. If one is not valid, nothing is saved. They are not scored.",
+  "remarks": "Each id must be new: an id that already exists makes the whole import fail.",
+  "body": "List<IngestTransactionRequest>",
+  "parameters": [],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The number of saved transactions.",
+    "type": "BatchIngestViewModel"
+   },
+   {
+    "code": "400",
+    "text": "The list is empty or too long, or a transaction is not valid.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/transactions/{id}",
+  "group": "Transactions",
+  "summary": "Returns one transaction.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "id",
+    "in": "path",
+    "text": "Transaction id."
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The transaction.",
+    "type": "TransactionView"
+   },
+   {
+    "code": "404",
+    "text": "No transaction has this id.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/transactions/recent",
+  "group": "Transactions",
+  "summary": "Lists the newest transactions first.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "limit",
+    "in": "query",
+    "text": "Number of transactions, from 1 to 500.",
+    "default": 50
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The transactions, newest first.",
+    "type": "List<TransactionView>"
+   },
+   {
+    "code": "400",
+    "text": "The limit is not a whole number.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/transactions/high-risk",
+  "group": "Transactions",
+  "summary": "Lists the transactions with a high risk score, highest first.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "minRisk",
+    "in": "query",
+    "text": "Lowest score to return, from 0 to 1.",
+    "default": 0.5
+   },
+   {
+    "name": "limit",
+    "in": "query",
+    "text": "Number of transactions, from 1 to 500.",
+    "default": 50
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The transactions. Those without a score are not included.",
+    "type": "List<TransactionView>"
+   },
+   {
+    "code": "400",
+    "text": "A parameter is not a number.",
+    "type": "ProblemDetails"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/transactions/counts",
+  "group": "Transactions",
+  "summary": "Counts the accounts, transactions, devices and IP addresses in the graph.",
+  "remarks": "",
+  "body": "",
+  "parameters": [
+   {
+    "name": "highRiskThreshold",
+    "in": "query",
+    "text": "Score from which a transaction is high risk, from 0 to 1.",
+    "default": 0.5
+   }
+  ],
+  "responses": [
+   {
+    "code": "200",
+    "text": "The counts.",
+    "type": "GraphCounts"
+   },
+   {
+    "code": "400",
+    "text": "The threshold is not a number.",
+    "type": "ProblemDetails"
+   }
+  ]
+ }
+]

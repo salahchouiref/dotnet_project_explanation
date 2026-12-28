@@ -1,0 +1,24 @@
+{
+  "name": "fraudgraph-explained",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "npm run build && vite preview --open",
+    "dev": "vite",
+    "sync": "node scripts/sync.mjs",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/check.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "shiki": "^4.8.2",
+    "vite": "^8.4.6"
+  }
+}
