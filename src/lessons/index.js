@@ -4,6 +4,7 @@ import { analytics, features } from './03-analysis.js';
 import { alerts, postgres } from './04-postgres.js';
 import { mlBasics, modelService, training } from './05-ml.js';
 import { feedback, investigation, live, tests } from './06-live.js';
+import { angularStart, angularViews, behaviorSubject, routesGuards } from './07-angular.js';
 
 /** The lessons, in the order of reading. A new session adds its lesson here. */
 export const lessons = [
@@ -15,7 +16,8 @@ export const lessons = [
   mlBasics, training, modelService,
   live, feedback,
   investigation,
-  tests
+  tests,
+  angularStart, behaviorSubject, routesGuards, angularViews
 ];
 
 /** The steps of the project, with their lessons. */

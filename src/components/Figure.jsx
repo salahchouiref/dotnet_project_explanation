@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { alertSteps, loopSteps, networks, pipelineSteps, tables } from '../data/figures.js';
+import { alertSteps, clickSteps, loopSteps, networks, pipelineSteps, tables } from '../data/figures.js';
 import RichText from './RichText.jsx';
 
 const FIGURES = {
   pipeline: () => <Stepper steps={pipelineSteps} />,
   alertFlow: () => <Stepper steps={alertSteps} />,
+  clickFlow: () => <Stepper steps={clickSteps} />,
   loop: () => <Stepper steps={loopSteps} loop />,
   model: () => <Network network={networks.model} />,
   ring: () => <Network network={networks.ring} />,

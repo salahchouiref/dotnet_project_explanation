@@ -10,9 +10,12 @@ export const defense = text => ({ type: 'box', kind: 'defense', text }); // what
 export const figure = (name, caption) => ({ type: 'figure', name, caption });
 export const terminal = (code, title = 'PowerShell') => ({ type: 'plain', code, title });
 
+/** A file of the Angular application, for code(). */
+export const ui = file => `frontend/fraud-graph-ui/${file}`;
+
 /** Real code of the project. options: start, end, title, notes. See src/lib/snippet.js. */
 export const code = (file, options = {}) => ({
   type: 'code',
-  file: file === 'docker-compose.yml' ? file : `backend/${file}`,
+  file: file === 'docker-compose.yml' || file.startsWith('frontend/') ? file : `backend/${file}`,
   ...options
 });

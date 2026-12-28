@@ -27,6 +27,15 @@ export const loopSteps = [
   { title: 'Score again', text: 'The new model gives a new score to every transaction, and the loop starts again.', where: '`ModelService.ScoreAllAsync`' }
 ];
 
+export const clickSteps = [
+  { title: 'Click', text: 'The analyst clicks **Dismiss**. The table announces it with `dismiss.emit(alert)`.', where: '`alert-table.html`' },
+  { title: 'Dialog', text: 'The parent fills its signal `action`, so the dialog opens. The analyst can write a comment.', where: '`alerts.html`, `AlertDialog`' },
+  { title: 'Service', text: 'The parent calls the service, which adds the name of the analyst and sends `POST /api/alerts/{id}/dismiss`.', where: '`AlertService.dismiss`' },
+  { title: 'Proxy', text: 'The call goes to port 4200. The Angular server passes it to the API on port 5080.', where: '`proxy.conf.json`' },
+  { title: 'API', text: 'The controller marks the alert as dismissed, and saves a **legit** decision in PostgreSQL and a label in Neo4j.', where: '`AlertsController.Dismiss`' },
+  { title: 'Screen', text: 'After the positive answer, the service sends a new list with `next()`. The row disappears, and the number in the menu is updated.', where: '`AlertService.removeFromList`, `StatsService.load`' }
+];
+
 const node = (id, type, x, y, name, more) => ({ id, type, x, y, name, ...more });
 
 export const networks = {

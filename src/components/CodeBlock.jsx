@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { resolveBlock } from '../lib/snippet.js';
+import { shortPath } from '../lib/shortPath.js';
 import { useCodeFile } from '../lib/useCodeFile.js';
 import CopyButton from './CopyButton.jsx';
 import RichText from './RichText.jsx';
@@ -29,7 +30,7 @@ export default function CodeBlock({ block }) {
     <figure className={`code-block ${notes.length ? 'with-notes' : ''}`}>
       <figcaption>
         <strong>{block.title}</strong>
-        <Link to={`/code/${block.file}`} title="Open the whole file">{block.file.replace('backend/', '')}</Link>
+        <Link to={`/code/${block.file}`} title="Open the whole file">{shortPath(block.file)}</Link>
         <CopyButton text={file.lines.slice(from, to + 1).join('\n')} />
       </figcaption>
       <div className="code-body">

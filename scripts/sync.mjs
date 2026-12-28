@@ -11,9 +11,9 @@ const output = join(site, 'public', 'code');
 
 const LANGUAGES = {
   cs: 'csharp', json: 'json', yml: 'yaml', csproj: 'xml', slnx: 'xml',
-  ts: 'typescript', html: 'html', css: 'css', scss: 'scss'
+  ts: 'typescript', cjs: 'javascript', html: 'html', css: 'css', scss: 'scss'
 };
-const SKIPPED = /\.Designer\.cs$|Snapshot\.cs$|package-lock\.json$|\.(png|ico|svg|md)$|(^|\/)\.[^/]+$/;
+const SKIPPED = /\.Designer\.cs$|Snapshot\.cs$|package-lock\.json$|\.(png|ico|svg|md|woff2|txt)$|(^|\/)\.[^/]+$/;
 
 // The site is public: a password is never copied
 function hidePasswords(text) {

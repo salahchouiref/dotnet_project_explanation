@@ -3,6 +3,7 @@ import { Link, NavLink, useParams } from 'react-router-dom';
 import CodeBlock from '../components/CodeBlock.jsx';
 import { explainFile } from '../data/explanations.js';
 import files from '../data/files.json';
+import { shortPath } from '../lib/shortPath.js';
 import { lessons } from '../lessons/index.js';
 
 export default function CodePage() {
@@ -19,7 +20,7 @@ export default function CodePage() {
         <div className="tree">
           {Object.entries(folders).map(([folder, items]) => (
             <section key={folder}>
-              <h2>{folder.replace('backend/', '')}</h2>
+              <h2>{shortPath(folder)}</h2>
               <ul>{items.map(file => <li key={file.path}><NavLink to={`/code/${file.path}`}>{file.path.split('/').pop()}</NavLink></li>)}</ul>
             </section>
           ))}

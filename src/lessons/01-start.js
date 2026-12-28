@@ -14,6 +14,7 @@ export const overview = {
       ['Neo4j 5.26 + GDS', 'Accounts, transactions, devices, IPs', 'Made to follow links: paths, circles, groups'],
       ['PostgreSQL 17 + EF Core', 'Alerts, cases, decisions, trained models', 'Safe business records, with migrations'],
       ['ML.NET + LightGBM', 'The fraud model', 'Trained in C#, inside the API. No Python service to run'],
+      ['Angular 22', 'The interface of the analyst', 'Clear structure: components, services, routes, guards'],
       ['Docker', 'Runs the two databases', 'One command, the same versions on every computer'],
       ['Swagger', 'Documentation of the 40 endpoints', 'Try each endpoint in the browser']),
     h('The numbers to know'),
@@ -40,7 +41,7 @@ export const run = {
   id: 'run-project', step: 'Start', title: 'Run the project', minutes: 7,
   goal: 'Start everything from zero, and know what each command does.',
   blocks: [
-    p('You need Docker Desktop and the .NET 11 SDK. Run the commands from the root folder of the project.'),
+    p('You need Docker Desktop, the .NET 11 SDK and Node.js. Run the commands from the root folder of the project.'),
     steps(
       ['Start the databases', 'Docker Desktop must be open. This starts Neo4j and PostgreSQL.'],
       ['Start the API', 'It creates the indexes of Neo4j and the tables of PostgreSQL by itself.'],
@@ -53,7 +54,9 @@ export const run = {
       ['4', '`POST /api/model/train`', 'Trains and tests the model', '30 s'],
       ['5', '`POST /api/model/score-all`', 'Gives a score to every transaction', '36 s'],
       ['6', '`POST /api/simulation/live?count=100`', 'Sends live transactions', '50 s']),
-    tip('Swagger is at `http://localhost:5080/swagger`. The Neo4j Browser is at `http://localhost:7474`.'),
+    p('Then start the interface in a second terminal. See [The Angular application](#/lesson/angular-start).'),
+    terminal('cd frontend/fraud-graph-ui\nnpm install\nnpm start'),
+    tip('The interface is at `http://localhost:4200`. Swagger is at `http://localhost:5080/swagger`. The Neo4j Browser is at `http://localhost:7474`.'),
     h('The two databases in Docker'),
     code('docker-compose.yml', { title: 'docker-compose.yml', notes: [
       ['image: neo4j', 'The version is written, not "latest". Everybody gets exactly the same database.'],
