@@ -10,7 +10,7 @@
     "check": "node scripts/check.mjs",
     "build": "node scripts/check.mjs && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && gh-pages --dist dist --dotfiles --message \"Publish the site\""
+    "deploy": "npm run build && node scripts/deploy.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
