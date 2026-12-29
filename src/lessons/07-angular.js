@@ -82,13 +82,15 @@ export const behaviorSubject = {
       ['stats$ | async', '`async` subscribes, gives the value to the page, updates it, and unsubscribes when the component disappears.']
     ] }),
     warning('With a `subscribe` written by hand, you must also unsubscribe. If you forget, the component stays in memory and continues to work: a memory leak.'),
-    h('The six services'),
+    h('The eight services'),
     table(['Service', 'Observable', 'Who listens'],
       ['`AnalystService`', '`name$`', 'The menu'],
       ['`StatsService`', '`stats$`', 'Dashboard, menu, risk badge'],
       ['`TransactionService`', '`recent$`', 'Dashboard'],
       ['`SimulationService`', '`status$`', 'Dashboard'],
       ['`AlertService`', '`alerts$`, `loading$`', 'Alerts'],
+      ['`AccountService`', '`results$`, `loading$`, `account$`, `transactions$`', 'Accounts, one account'],
+      ['`InvestigationService`', '`graph$`, `rings$`, `communities$`, `loading$`', 'One account, paths, rings, communities'],
       ['`MessageService`', '`message$`', 'Message bar']),
     h('Change the list without loading it again'),
     code(ui('src/app/core/services/alert.service.ts'), { start: 'export class AlertService', title: 'AlertService', notes: [
@@ -128,7 +130,7 @@ export const routesGuards = {
       ['canActivate: [guestGuard]', 'This guard runs before the view opens.'],
       ["import('./views/login/login')", '**Lazy loading**: the code of this view is downloaded the first time it is opened. The first page is lighter.'],
       ['component: Shell', 'The menu. The views below are shown inside it.'],
-      ['canActivateChild: [analystGuard]', 'One line protects all the children, also those of S10 and S11.'],
+      ['canActivateChild: [analystGuard]', 'One line protects all the children, also those added later.'],
       ["redirectTo: 'dashboard'", 'The empty address goes to the dashboard. `full` means: only if the address is completely empty.'],
       ["path: '**'", 'Any other address: "Page not found". It must be the last one, because the router takes the first route that matches.']
     ] }),

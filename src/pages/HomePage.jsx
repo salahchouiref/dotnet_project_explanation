@@ -52,7 +52,7 @@ export default function HomePage() {
           </li>
         ))}
       </ol>
-      <p className="muted">Still to come in the project: the graph views in Angular (S10), then the cases, the model page and the release (S11).</p>
+      <p className="muted">Still to come in the project: the cases, the model page and the release (S11).</p>
     </article>
   );
 }
