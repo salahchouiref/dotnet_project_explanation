@@ -373,7 +373,7 @@
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/app.routes.ts",
-  "lines": 65
+  "lines": 82
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/app.ts",
@@ -390,6 +390,10 @@
  {
   "path": "frontend/fraud-graph-ui/src/app/core/guards/guest.guard.ts",
   "lines": 11
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/core/guards/unsaved.guard.ts",
+  "lines": 10
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/core/interceptors/error.interceptor.ts",
@@ -413,7 +417,7 @@
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/core/models/fraud-case.model.ts",
-  "lines": 5
+  "lines": 34
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/core/models/graph-view.model.ts",
@@ -422,6 +426,10 @@
  {
   "path": "frontend/fraud-graph-ui/src/app/core/models/live-status.model.ts",
   "lines": 8
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/core/models/model-version.model.ts",
+  "lines": 23
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/core/models/ring.model.ts",
@@ -444,12 +452,20 @@
   "lines": 29
  },
  {
+  "path": "frontend/fraud-graph-ui/src/app/core/services/case.service.ts",
+  "lines": 62
+ },
+ {
   "path": "frontend/fraud-graph-ui/src/app/core/services/investigation.service.ts",
   "lines": 63
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/core/services/message.service.ts",
-  "lines": 25
+  "lines": 27
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/core/services/model.service.ts",
+  "lines": 54
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/core/services/simulation.service.ts",
@@ -465,7 +481,7 @@
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/layout/message-bar/message-bar.html",
-  "lines": 8
+  "lines": 11
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/layout/message-bar/message-bar.scss",
@@ -473,11 +489,11 @@
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/layout/message-bar/message-bar.ts",
-  "lines": 13
+  "lines": 14
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/layout/shell/shell.html",
-  "lines": 30
+  "lines": 32
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/layout/shell/shell.scss",
@@ -577,7 +593,7 @@
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/views/alerts/alert-table/alert-table.html",
-  "lines": 54
+  "lines": 64
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/views/alerts/alert-table/alert-table.scss",
@@ -593,7 +609,55 @@
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/views/alerts/alerts.ts",
-  "lines": 81
+  "lines": 84
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/case/case-alerts/case-alerts.html",
+  "lines": 59
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/case/case-alerts/case-alerts.scss",
+  "lines": 7
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/case/case-alerts/case-alerts.ts",
+  "lines": 30
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/case/case.html",
+  "lines": 62
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/case/case.scss",
+  "lines": 25
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/case/case.ts",
+  "lines": 71
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/case/text-form/text-form.html",
+  "lines": 9
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/case/text-form/text-form.scss",
+  "lines": 17
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/case/text-form/text-form.ts",
+  "lines": 32
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/cases/cases.html",
+  "lines": 55
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/cases/cases.scss",
+  "lines": 3
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/cases/cases.ts",
+  "lines": 35
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/views/communities/communities.html",
@@ -654,6 +718,26 @@
  {
   "path": "frontend/fraud-graph-ui/src/app/views/login/login.ts",
   "lines": 32
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/model/model.html",
+  "lines": 72
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/model/model.scss",
+  "lines": 35
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/model/model.ts",
+  "lines": 55
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/model/version-table/version-table.html",
+  "lines": 42
+ },
+ {
+  "path": "frontend/fraud-graph-ui/src/app/views/model/version-table/version-table.ts",
+  "lines": 13
  },
  {
   "path": "frontend/fraud-graph-ui/src/app/views/not-found/not-found.ts",

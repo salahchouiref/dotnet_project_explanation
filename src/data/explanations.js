@@ -113,7 +113,7 @@ const explanations = {
   'frontend/fraud-graph-ui/src/app/core/interceptors/error.interceptor.ts': 'Shows the errors of all the HTTP calls in one place.',
   'frontend/fraud-graph-ui/src/app/core/models/alert.model.ts': 'The shape of an alert, and its three statuses.',
   'frontend/fraud-graph-ui/src/app/core/models/dashboard-stats.model.ts': 'The numbers of the home page, with the threshold of the model.',
-  'frontend/fraud-graph-ui/src/app/core/models/fraud-case.model.ts': 'A case. For now only its id and its account are used.',
+  'frontend/fraud-graph-ui/src/app/core/models/fraud-case.model.ts': 'A case with its alerts, notes and decisions.',
   'frontend/fraud-graph-ui/src/app/core/models/live-status.model.ts': 'The state of the live simulator.',
   'frontend/fraud-graph-ui/src/app/core/models/transaction.model.ts': 'The shape of a transaction.',
   'frontend/fraud-graph-ui/src/app/core/services/alert.service.ts': 'Loads the alerts, dismisses one or opens a case, and keeps the list up to date.',
@@ -185,7 +185,29 @@ const explanations = {
   'frontend/fraud-graph-ui/src/app/views/paths/paths.scss': 'The links between two accounts: the style.',
   'frontend/fraud-graph-ui/src/app/views/rings/rings.ts': 'The money that goes in a circle: the logic.',
   'frontend/fraud-graph-ui/src/app/views/rings/rings.html': 'The money that goes in a circle: what is shown.',
-  'frontend/fraud-graph-ui/src/app/views/rings/rings.scss': 'The money that goes in a circle: the style.'
+  'frontend/fraud-graph-ui/src/app/views/rings/rings.scss': 'The money that goes in a circle: the style.',
+
+  'frontend/fraud-graph-ui/src/app/core/guards/unsaved.guard.ts': 'Asks before leaving a page with a text that is not saved.',
+  'frontend/fraud-graph-ui/src/app/core/models/model-version.model.ts': 'A trained model with its results, and the report of the scoring.',
+  'frontend/fraud-graph-ui/src/app/core/services/case.service.ts': 'The list of cases, the open case, and its three actions: note, decision, closing.',
+  'frontend/fraud-graph-ui/src/app/core/services/model.service.ts': 'The versions of the model, and the three long tasks: train, compare, score.',
+  'frontend/fraud-graph-ui/src/app/views/case/case.ts': 'One case: decisions, notes and conclusion: the logic.',
+  'frontend/fraud-graph-ui/src/app/views/case/case.html': 'One case: decisions, notes and conclusion: what is shown.',
+  'frontend/fraud-graph-ui/src/app/views/case/case.scss': 'One case: decisions, notes and conclusion: the style.',
+  'frontend/fraud-graph-ui/src/app/views/case/case-alerts/case-alerts.ts': 'The transactions of a case, with the buttons Fraud and Legit: the logic.',
+  'frontend/fraud-graph-ui/src/app/views/case/case-alerts/case-alerts.html': 'The transactions of a case, with the buttons Fraud and Legit: what is shown.',
+  'frontend/fraud-graph-ui/src/app/views/case/case-alerts/case-alerts.scss': 'The transactions of a case, with the buttons Fraud and Legit: the style.',
+  'frontend/fraud-graph-ui/src/app/views/case/text-form/text-form.ts': 'One text and one button, used for a note and for the conclusion: the logic.',
+  'frontend/fraud-graph-ui/src/app/views/case/text-form/text-form.html': 'One text and one button, used for a note and for the conclusion: what is shown.',
+  'frontend/fraud-graph-ui/src/app/views/case/text-form/text-form.scss': 'One text and one button, used for a note and for the conclusion: the style.',
+  'frontend/fraud-graph-ui/src/app/views/cases/cases.ts': 'The list of cases, open or closed: the logic.',
+  'frontend/fraud-graph-ui/src/app/views/cases/cases.html': 'The list of cases, open or closed: what is shown.',
+  'frontend/fraud-graph-ui/src/app/views/cases/cases.scss': 'The list of cases, open or closed: the style.',
+  'frontend/fraud-graph-ui/src/app/views/model/model.ts': 'The results of the model, and the buttons to train, score and compare: the logic.',
+  'frontend/fraud-graph-ui/src/app/views/model/model.html': 'The results of the model, and the buttons to train, score and compare: what is shown.',
+  'frontend/fraud-graph-ui/src/app/views/model/model.scss': 'The results of the model, and the buttons to train, score and compare: the style.',
+  'frontend/fraud-graph-ui/src/app/views/model/version-table/version-table.ts': 'A table of models, for the history and the comparison: the logic.',
+  'frontend/fraud-graph-ui/src/app/views/model/version-table/version-table.html': 'A table of models, for the history and the comparison: what is shown.'
 };
 
 export function explainFile(path) {

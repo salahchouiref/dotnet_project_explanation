@@ -82,7 +82,7 @@ export const behaviorSubject = {
       ['stats$ | async', '`async` subscribes, gives the value to the page, updates it, and unsubscribes when the component disappears.']
     ] }),
     warning('With a `subscribe` written by hand, you must also unsubscribe. If you forget, the component stays in memory and continues to work: a memory leak.'),
-    h('The eight services'),
+    h('The ten services'),
     table(['Service', 'Observable', 'Who listens'],
       ['`AnalystService`', '`name$`', 'The menu'],
       ['`StatsService`', '`stats$`', 'Dashboard, menu, risk badge'],
@@ -91,6 +91,8 @@ export const behaviorSubject = {
       ['`AlertService`', '`alerts$`, `loading$`', 'Alerts'],
       ['`AccountService`', '`results$`, `loading$`, `account$`, `transactions$`', 'Accounts, one account'],
       ['`InvestigationService`', '`graph$`, `rings$`, `communities$`, `loading$`', 'One account, paths, rings, communities'],
+      ['`CaseService`', '`cases$`, `case$`, `loading$`', 'Cases, one case'],
+      ['`ModelService`', '`versions$`, `comparison$`, `work$`', 'Model'],
       ['`MessageService`', '`message$`', 'Message bar']),
     h('Change the list without loading it again'),
     code(ui('src/app/core/services/alert.service.ts'), { start: 'export class AlertService', title: 'AlertService', notes: [
@@ -150,6 +152,7 @@ export const routesGuards = {
     code(ui('src/app/core/guards/guest.guard.ts'), { start: 'export const guestGuard', end: '};', title: 'guestGuard: the opposite', notes: [
       ["createUrlTree(['/dashboard'])", 'Already signed in: the sign in page is useless.']
     ] }),
+    tip('A guard can also protect the exit of a page: see [The cases and the exit guard](#/lesson/case-views).'),
     warning('This is **not** a security. There is no password, and the API does not check who calls it. A guard runs in the browser, so a user can pass it. Real security is always on the server.'),
     h('The errors, in one place'),
     code(ui('src/app/core/interceptors/error.interceptor.ts'), { start: 'export const errorInterceptor', end: '};', title: 'errorInterceptor', notes: [
@@ -161,7 +164,7 @@ export const routesGuards = {
     defense('"The guard makes sure that each decision has the name of an analyst. It is a comfort for the user, not a security. For a real bank, I would add a sign in with JWT and check it in the API."')
   ],
   questions: [
-    ['What is a guard?', 'A function that runs before a route opens. It returns true, or another address to go to.'],
+    ['What is a guard?', 'A function that runs before a route opens, or before it closes. It returns true, or another address to go to.'],
     ['Difference between canActivate and canActivateChild?', 'canActivate protects the route itself. canActivateChild runs before each child route, so one line protects all the views of the menu.'],
     ['Is the guard a security?', 'No. It runs in the browser, so it can be avoided. The security must be in the API, for example with JWT.'],
     ['What is lazy loading?', 'The code of a view is downloaded only when it is opened for the first time, with loadComponent. The application starts faster.'],

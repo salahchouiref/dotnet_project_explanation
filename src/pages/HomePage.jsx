@@ -52,7 +52,7 @@ export default function HomePage() {
           </li>
         ))}
       </ol>
-      <p className="muted">Still to come in the project: the cases, the model page and the release (S11).</p>
+      <p className="muted">Still to come in the project: the release v1.0.0.</p>
     </article>
   );
 }
