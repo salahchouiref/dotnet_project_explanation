@@ -52,7 +52,7 @@ export default function HomePage() {
           </li>
         ))}
       </ol>
-      <p className="muted">Still to come in the project: the release v1.0.0.</p>
+      <p className="muted">The project is complete: version 1.0.0, 11 sessions.</p>
     </article>
   );
 }
